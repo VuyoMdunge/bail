@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For him — a tiny site from you ❤️</title>
+
+  <style>
+    :root{
+      /* Cyrene-inspired palette (light mode) */
+      --accent-a:#F4A7C2; /* pastel pink */
+      --accent-b:#D9C0F4; /* soft lilac */
+      --accent-c:#5FE6D9; /* icy teal */
+      --accent-d:#8A4ED3; /* deeper purple */
+
+      --text-dark:#231227; /* comfortable dark text */
+      --muted:#8b79a6;    /* muted on light */
+      --surface:#FBF8FF;  /* pearl / off-white */
+
+      --bg-1:#FBF8FF; /* very light */
+      --bg-2:#F6F0FF; /* soft lilac wash */
+
+      --card-grad:linear-gradient(180deg, #ffffff 0%, #FBF8FF 100%);
+      --glass:rgba(255,255,255,0.8);
+      --radius:16px;
+      --pad:18px;
+      --font-sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      --color-surface:#231227;
+    }
+
+    html,body{height:100%;margin:0;font-family:var(--font-sans);
+      background:
+        radial-gradient(700px 380px at 14% 14%, rgba(244,167,194,0.14), transparent),
+        radial-gradient(600px 280px at 88% 78%, rgba(95,230,217,0.09), transparent),
+        linear-gradient(120deg,var(--bg-1),var(--bg-2));
+      color:var(--text-dark);
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .container{max-width:1100px;margin:32px auto;padding:20px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .brand h1{margin:0;font-size:clamp(18px,2.8vw,30px);letter-spacing:-0.01em}
+    .brand p{margin:0;color:var(--muted);font-size:13px}
+
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:20px;align-items:start}
+    @media (max-width:980px){ .grid{grid-template-columns:1fr} }
+
+    .card{background:var(--card-grad);border-radius:var(--radius);padding:var(--pad);box-shadow:0 8px 30px rgba(20,12,35,0.06);overflow:hidden;border:1px solid rgba(138,78,211,0.06)}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+    .tile{position:relative;border-radius:12px;overflow:hidden;background:linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.01));min-height:160px;cursor:pointer;transition:transform 300ms ease, box-shadow 300ms ease}
+    .tile img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3/2;
+      object-fit: cover;
+      display: block;
+      transition: transform 500ms ease, filter 300ms;
+    }
+    .tile:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(20,12,35,0.06)}
+    .tile:hover img{transform:scale(1.04);filter:brightness(1.03) saturate(1.03)}
+    .tile .tag{position:absolute;left:12px;bottom:12px;background:linear-gradient(90deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));padding:8px 12px;border-radius:999px;color:var(--text-dark);font-weight:600;font-size:13px}
+
+    /* Love card */
+    .love{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:26px;border-radius:var(--radius);background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,246,255,0.8));box-shadow:0 12px 40px rgba(20,12,35,0.06)}
+
+    .title{font-size:clamp(20px,3.8vw,36px);font-weight:800;line-height:1;margin:6px 0;color:var(--text-dark)}
+    .subtitle{color:var(--muted);font-size:14px;margin:0}
+
+    /* Real SVG heart - rounder + beating */
+    .heart-wrap{width:150px;height:150px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 12px 30px rgba(138,78,211,0.12))}
+    svg.heart{width:120px;height:120px;cursor:pointer;transition:transform 200ms ease;transform-origin:50% 50%;}
+    /* continuous gentle heartbeat */
+    svg.heart.continuous{animation:heartbeat 1100ms ease-in-out infinite;}
+    @keyframes heartbeat{
+      0%{transform:scale(1)}
+      14%{transform:scale(1.08)}
+      28%{transform:scale(0.98)}
+      42%{transform:scale(1.06)}
+      70%{transform:scale(1)}
+      100%{transform:scale(1)}
+    }
+    /* stronger pulse class used when clicked */
+    svg.heart.pulse-strong{animation:heartbeat-strong 600ms ease-in-out 2}
+    @keyframes heartbeat-strong{
+      0%{transform:scale(1)}
+      20%{transform:scale(1.18)}
+      50%{transform:scale(0.92)}
+      100%{transform:scale(1)}
+    }
+
+    .typing{font-family:ui-monospace, SFMono-Regular, Menlo, monospace;background:linear-gradient(90deg, rgba(244,167,194,0.06), rgba(217,192,244,0.03));padding:12px;border-radius:12px;color:var(--accent-d);min-height:44px;display:flex;align-items:center;justify-content:center}
+
+    /* Controls */
+    .controls{display:flex;gap:10px;align-items:center;width:100%;margin-top:4px}
+    .btn{background:linear-gradient(90deg,var(--accent-a),var(--accent-b));border:0;padding:10px 14px;border-radius:12px;color:var(--text-dark);font-weight:800;cursor:pointer;letter-spacing:0.02em}
+    .btn.ghost{background:transparent;border:1px solid rgba(138,78,211,0.08);color:var(--text-dark);font-weight:700}
+
+    .progress-wrap{flex:1;display:flex;flex-direction:column;gap:8px}
+    .time-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);align-items:center}
+
+    /* Rounded gradient progress bar */
+    progress#audioProgress{ -webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:999px;overflow:hidden;background:transparent; }
+    progress#audioProgress::-webkit-progress-bar{ background:rgba(0,0,0,0.06); border-radius:999px; }
+    progress#audioProgress::-webkit-progress-value{ border-radius:999px; background: linear-gradient(90deg,var(--accent-a), var(--accent-b), var(--accent-c)); box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+    progress#audioProgress::-moz-progress-bar{ border-radius:999px; background: linear-gradient(90deg,var(--accent-a), var(--accent-b), var(--accent-c)); box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+
+    .footer{color:var(--muted);font-size:13px;margin-top:20px;text-align:center}
+
+    @media (max-width:520px){ .heart-wrap{width:120px;height:120px} .grid{gap:14px} }
+
+    /* Modal */
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:9999;visibility:hidden;opacity:0;transition:opacity 220ms ease, visibility 220ms ease}
+    .modal.open{visibility:visible;opacity:1}
+    .modal .cardm{background:linear-gradient(135deg,#ffffff, #fbf8ff);padding:18px;border-radius:14px;box-shadow:0 24px 80px rgba(20,12,35,0.06);max-width:520px;width:92%;color:var(--text-dark);position:relative;border:1px solid rgba(138,78,211,0.05)}
+    .modal .close{position:absolute;right:18px;top:12px;background:transparent;border:0;color:var(--muted);font-size:20px;cursor:pointer}
+
+    /* small on/off indicator */
+    .indicator{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:8px;vertical-align:middle}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <!-- tiny gradient logo heart -->
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" aria-hidden>
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0" style="stop-color:var(--accent-b);" />
+              <stop offset="1" style="stop-color:var(--accent-a);" />
+            </linearGradient>
+          </defs>
+          <rect width="24" height="24" rx="6" fill="rgba(138,78,211,0.06)"/>
+          <path d="M12 21s-7-4.35-9.11-6.35C-0.44 12.8 1.2 6.9 6.13 6.13 8.08 5.78 9.51 7 12 9c2.49-2 3.92-3.22 5.86-2.87 4.93.77 6.57 6.66 3.24 8.52C19 16.65 12 21 12 21z" fill="url(#g1)"/>
+        </svg>
+        <div>
+          <h1>For my lovely boy~</h1>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <!-- Save button removed as requested -->
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- Left: gallery -->
+      <section class="card">
+        <h3 style="margin:0 0 10px 0"></h3>
+        <p style="margin:0 0 16px 0;color:var(--muted)"></p>
+        <div class="gallery" id="gallery">
+          <div class="tile" data-idx="0">
+            <img id="img1" src="assets folder/Untitled folder/20240831_211508.jpg" alt="1" onerror="this.src='https://placehold.co/600x400/f6f0ff/231227?text=Photo+1'">
+            <div class="tag">Please let me kiss the tummy</div>
+          </div>
+          <div class="tile" data-idx="1">
+            <img id="img2" src="assets folder/Untitled folder/Screenshot_20250204_100642_Camera.jpg" alt="2" onerror="this.src='https://placehold.co/600x400/f6f0ff/231227?text=Photo+2'">
+            <div class="tag">I NEED to kiss you so bad</div>
+          </div>
+          <div class="tile" data-idx="2">
+            <img id="img3" src="assets folder/Untitled folder/20250116_142517.jpg" alt="3" onerror="this.src='https://placehold.co/600x400/f6f0ff/231227?text=Photo+3'">
+            <div class="tag">Please sit on my face</div>
+          </div>
+          <!-- NEW: fourth tile -->
+          <div class="tile" data-idx="3">
+            <img id="img4" src="assets folder/20240302_232136.jpg" alt="4" onerror="this.src='https://placehold.co/600x400/f6f0ff/231227?text=Photo+4'">
+            <div class="tag">I discovered a unique kink this day</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: love card -->
+      <aside class="card love" aria-live="polite">
+        <div class="heart-wrap" title="Tap the heart">
+          <!-- Rounder SVG heart with gradient + glow; continuous heartbeat class applied -->
+          <svg class="heart continuous" viewBox="0 0 32 29" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden>
+            <defs>
+              <linearGradient id="heartGrad" x1="0" x2="1">
+                <stop offset="0" style="stop-color:var(--accent-b)"/>
+                <stop offset="0.5" style="stop-color:var(--accent-a)"/>
+                <stop offset="1" style="stop-color:var(--accent-d)"/>
+              </linearGradient>
+              <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="6" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <!-- smoother, rounder heart path -->
+            <path id="heartPath" d="M16 27s-10-6.6-12.6-9.1C0.4 14.9 1 10.6 4.9 8.1 8.3 5.9 11.5 7.3 16 11c4.5-3.7 7.7-5.1 11.1-2.9 3.9 2.5 4.5 6.8-.5 9.8C26 20.4 16 27 16 27z"
+                  fill="url(#heartGrad)" filter="url(#glow)"/>
+          </svg>
+        </div>
+
+        <div class="title">Thank you for being my boyfriend</div>
+        <div class="subtitle">And also for dealing with my BS hehe</div>
+
+        <div class="typing" id="typingArea">Press play to hear me →</div>
+
+        <div style="width:100%;display:flex;flex-direction:column;align-items:stretch;margin-top:6px">
+          <div class="controls">
+            <button class="btn" id="playBtn" aria-pressed="false">Play</button>
+            <div class="progress-wrap">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="width:100%" aria-hidden>
+                  <progress id="audioProgress" value="0" max="100"></progress>
+                </div>
+              </div>
+              <div class="time-row">
+                <div id="curTime">0:00</div>
+                <div id="durTime">0:00</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;justify-content:center;margin-top:12px">
+            <button class="btn ghost" id="surpriseBtn">Surprise</button>
+            <button class="btn ghost" id="toggleHeartsBtn" aria-pressed="true">
+              <span class="label-text">Toggle balloons — On</span>
+              <span class="indicator" id="heartsInd" style="background:var(--accent-c)"></span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+  <div id="modal" class="modal" role="dialog" aria-hidden="true">
+    <div class="cardm">
+      <button class="close" onclick="closeModal()">✕</button>
+      <h3 id="modalTitle">A message for you</h3>
+      <div class="typing" id="modalTyping" style="min-height:56px;margin-top:8px"></div>
+      <div style="display:flex;gap:10px;margin-top:14px;justify-content:flex-end">
+        <button class="btn ghost" onclick="copyMessage()">Copy</button>
+        <button class="btn" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden YouTube player (audio-style) -->
+  <div id="ytPlayerWrap" style="width:0;height:0;overflow:hidden;position:absolute;left:-9999px;top:-9999px">
+    <div id="ytPlayer"></div>
+  </div>
+
+  <!-- Local audio fallback (optional) -->
+  <audio id="localAudio" src="Cyrenes TruE.mp3" preload="auto" style="display:none"></audio>
+
+  <!-- YouTube IFrame API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <script>
+    // ---------- Elements ----------
+    const playBtn = document.getElementById('playBtn');
+    const progress = document.getElementById('audioProgress');
+    const curTime = document.getElementById('curTime');
+    const durTime = document.getElementById('durTime');
+    const typingArea = document.getElementById('typingArea');
+    const localAudio = document.getElementById('localAudio');
+    const toggleHeartsBtn = document.getElementById('toggleHeartsBtn');
+    const heartsInd = document.getElementById('heartsInd');
+    const heartSvg = document.querySelector('svg.heart');
+
+    // ---------- Gallery modal ----------
+    const MESSAGES = [
+      "Is it werid to be feral for boy tummy.",
+      "I love my ghostly boy.",
+      "I NEED to cuddle you.",
+      "I honestly think you awoke parts of me I did not know I had lol."
+    ];
+    const modal = document.getElementById('modal');
+    const modalTyping = document.getElementById('modalTyping');
+    const modalTitle = document.getElementById('modalTitle');
+
+    document.querySelectorAll('.tile').forEach(tile=>{
+      tile.addEventListener('click', ()=> {
+        const idx = Number(tile.getAttribute('data-idx')) || 0;
+        openMessage(idx);
+      });
+    });
+
+    function openMessage(i){
+      modalTitle.textContent = `A message for you — ${i+1}`;
+      modalTyping.textContent = '';
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+      typeModal(MESSAGES[i]);
+      launchConfetti();
+    }
+    function closeModal(){
+      modal.classList.remove('open');
+      modalTyping.textContent = '';
+      modal.setAttribute('aria-hidden','true');
+    }
+    function copyMessage(){
+      const text = modalTyping.textContent;
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text);
+      else { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+    }
+    function typeModal(text){
+      let i = 0; modalTyping.textContent = '';
+      const t = setInterval(()=> { if (i >= text.length) return clearInterval(t); modalTyping.textContent += text[i++]; }, 36);
+    }
+    window.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+
+    // ---------- Typing area ----------
+    let MAIN_MESSAGE = "You're so hot and cute. Thank you for being my boyfriend! ❤️".split('');
+    let typingInterval = null;
+    function playType(){
+      if (typingInterval) clearInterval(typingInterval);
+      typingArea.textContent = '';
+      let i=0;
+      typingInterval = setInterval(()=>{
+        if (i >= MAIN_MESSAGE.length){
+          clearInterval(typingInterval);
+          typingInterval=null;
+          pulseHeart();
+          return;
+        }
+        typingArea.textContent += MAIN_MESSAGE[i++];
+        if (Math.random() < 0.22) spawnFloatingHeart();
+      }, 70);
+    }
+
+    // ---------- Floating hearts ("balloons") ----------
+    let heartsEnabled = true;
+    const HEART_COLS = ['var(--accent-a)','var(--accent-b)','var(--accent-c)','var(--accent-d)'];
+    function spawnFloatingHeart(){
+      if (!heartsEnabled) return;
+      const el = document.createElement('div');
+      el.style.position = 'fixed';
+      el.style.left = (10 + Math.random()*80) + '%';
+      el.style.bottom = '-40px';
+      el.style.zIndex = 9999;
+      el.style.fontSize = (12 + Math.random()*28) + 'px';
+      el.textContent = '❤';
+      el.style.pointerEvents = 'none';
+      el.style.opacity = 0;
+      el.style.transform = 'translateY(0)';
+
+      // color pick
+      const col = HEART_COLS[Math.floor(Math.random()*HEART_COLS.length)];
+      // try to resolve var() to computed color
+      try{
+        // col is like 'var(--accent-a)', extract the --accent-a name
+        const prop = col.replace(/var\(|\)/g,'').trim();
+        const computed = getComputedStyle(document.documentElement).getPropertyValue(prop).trim();
+        el.style.color = computed || col;
+      } catch(e){
+        el.style.color = col;
+      }
+
+      // add subtle glow background for better visibility on light areas
+      el.style.textShadow = '0 6px 12px rgba(0,0,0,0.06)';
+      document.body.appendChild(el);
+      const dur = 2800 + Math.random()*1800;
+      el.animate([
+        { transform: 'translateY(0) scale(0.6)', opacity: 0 },
+        { transform: 'translateY(-120vh) scale(1.04)', opacity: 1 }
+      ], { duration: dur, easing: 'linear' }).onfinish = ()=>el.remove();
+    }
+
+    function updateHeartsButtonUI(){
+      // preserve the indicator element and only update label + aria
+      if (!toggleHeartsBtn) return;
+      toggleHeartsBtn.setAttribute('aria-pressed', String(heartsEnabled));
+      if (heartsInd) heartsInd.style.background = heartsEnabled ? 'var(--accent-c)' : 'transparent';
+      const label = toggleHeartsBtn.querySelector('.label-text');
+      if (label) label.textContent = `Toggle balloons ${heartsEnabled ? '— On' : '— Off'}`;
+    }
+
+    function toggleHearts(){
+      heartsEnabled = !heartsEnabled;
+      updateHeartsButtonUI();
+    }
+
+    // initialize toggle button label correctly without nuking the indicator
+    updateHeartsButtonUI();
+
+    // ---------- Heart pulse (click) ----------
+    function pulseHeart(){ if (!heartSvg) return; heartSvg.classList.add('pulse-strong'); setTimeout(()=> heartSvg.classList.remove('pulse-strong'), 1300); }
+    heartSvg?.addEventListener('click', ()=> {
+      MAIN_MESSAGE = "I really do love you so much baby boy~".split('');
+      playType();
+      launchConfetti();
+      // Toggle playback: if YT player ready and not playing, play; otherwise try local
+      if (ytReady && ytPlayer && typeof ytPlayer.getPlayerState === 'function' && ytPlayer.getPlayerState() !== YT.PlayerState.PLAYING) {
+        togglePlayback();
+      } else if (localAudio && localAudio.paused) {
+        tryLocalPlay();
+      }
+    });
+
+    // ---------- Confetti ----------
+    function launchConfetti(){
+      for(let i=0;i<18;i++){
+        const c = document.createElement('div');
+        c.style.position='fixed';
+        c.style.zIndex=9999;
+        c.style.left = (30 + Math.random()*40) + '%';
+        c.style.top = (20 + Math.random()*30) + '%';
+        c.style.width = (6+Math.random()*12)+'px';
+        c.style.height = (6+Math.random()*12)+'px';
+        c.style.borderRadius = '2px';
+        const cols = ['var(--accent-a)','var(--accent-b)','var(--accent-c)','var(--accent-d)'];
+        const col = cols[Math.floor(Math.random()*cols.length)];
+        try{
+          const prop = col.replace(/var\(|\)/g,'').trim();
+          const computed = getComputedStyle(document.documentElement).getPropertyValue(prop).trim();
+          c.style.background = computed || col;
+        } catch(e){
+          c.style.background = col;
+        }
+        document.body.appendChild(c);
+        const dx = (Math.random()-0.5)*900;
+        const dy = 600 + Math.random()*300;
+        c.animate([{ transform: 'translate(0,0) rotate(0deg)', opacity:1 },{ transform: `translate(${dx}px, ${dy}px) rotate(${Math.random()*720-360}deg)`, opacity:0 }], { duration: 900 + Math.random()*900, easing: 'cubic-bezier(.2,.8,.2,1)' }).onfinish = ()=>c.remove();
+      }
+    }
+
+    // ---------- YouTube player integration ----------
+    const YT_VIDEO_ID = 'IEbKlEOcUFA';
+    let ytPlayer = null; let ytReady = false; let progressInterval = null;
+
+    function onYouTubeIframeAPIReady() {
+      ytPlayer = new YT.Player('ytPlayer', {
+        height: '0', width: '0', videoId: YT_VIDEO_ID,
+        playerVars: { autoplay: 0, controls: 0, rel: 0, modestbranding: 1, origin: window.location.origin },
+        events: {
+          onReady: (e) => {
+            ytReady = true;
+            try { ytPlayer.setVolume(85); } catch(e){}
+            updateDuration();
+          },
+          onStateChange: onPlayerStateChange,
+          onError: (e) => { console.warn('YT player error', e); }
+        }
+      });
+    }
+    // ensure global name for YouTube API to call
+    window.onYouTubeIframeAPIReady = onYouTubeIframeAPIReady;
+
+    function onPlayerStateChange(e) {
+      if (!playBtn) return;
+      if (e.data === YT.PlayerState.PLAYING) { playBtn.textContent = 'Pause'; playBtn.setAttribute('aria-pressed','true'); startProgressTimer(); }
+      else if (e.data === YT.PlayerState.PAUSED) { playBtn.textContent = 'Play'; playBtn.setAttribute('aria-pressed','false'); stopProgressTimer(); }
+      else if (e.data === YT.PlayerState.ENDED) { playBtn.textContent = 'Play'; playBtn.setAttribute('aria-pressed','false'); stopProgressTimer(); setProgressValue(0); }
+    }
+
+    function startProgressTimer(){ if (progressInterval) clearInterval(progressInterval); progressInterval = setInterval(updateProgress, 400); }
+    function stopProgressTimer(){ if (progressInterval){ clearInterval(progressInterval); progressInterval = null; } }
+
+    function updateProgress(){
+      if (ytReady && ytPlayer && typeof ytPlayer.getDuration === 'function') {
+        const d = ytPlayer.getDuration();
+        const c = ytPlayer.getCurrentTime();
+        if (isFinite(d) && d > 0) { setProgressValue((c / d) * 100); curTime.textContent = formatTime(c); durTime.textContent = formatTime(d); }
+      } else if (localAudio && localAudio.duration) {
+        setProgressValue((localAudio.currentTime / localAudio.duration) * 100);
+        curTime.textContent = formatTime(localAudio.currentTime);
+        durTime.textContent = formatTime(localAudio.duration);
+      }
+    }
+
+    function setProgressValue(v){ progress.value = Math.max(0, Math.min(100, v)); }
+    function updateDuration(){
+      if (ytReady && ytPlayer && typeof ytPlayer.getDuration === 'function') {
+        const d = ytPlayer.getDuration();
+        if (isFinite(d) && d > 0) durTime.textContent = formatTime(d);
+      } else if (localAudio && localAudio.duration) {
+        durTime.textContent = formatTime(localAudio.duration);
+      }
+    }
+    function formatTime(s){ if (!isFinite(s) || s <= 0) return '0:00'; const m = Math.floor(s/60); const sec = Math.floor(s%60).toString().padStart(2,'0'); return `${m}:${sec}`; }
+
+    async function togglePlayback(){
+      if (ytReady && ytPlayer) {
+        const state = ytPlayer.getPlayerState();
+        if (state === YT.PlayerState.PLAYING) { ytPlayer.pauseVideo(); }
+        else { ytPlayer.playVideo(); }
+      } else {
+        if (!localAudio) return;
+        if (localAudio.paused) await tryLocalPlay();
+        else { localAudio.pause(); playBtn.textContent = 'Play'; playBtn.setAttribute('aria-pressed','false'); }
+      }
+    }
+
+    async function tryLocalPlay(){
+      try {
+        await localAudio.play();
+        playBtn.textContent = 'Pause';
+        playBtn.setAttribute('aria-pressed','true');
+      } catch (err) {
+        console.warn('Local audio playback failed', err);
+        typingArea.textContent = 'Unable to play audio. Check file or browser permissions.';
+      }
+    }
+
+    playBtn?.addEventListener('click', async () => {
+      if (!typingInterval) playType();
+      launchConfetti();
+      togglePlayback();
+    });
+
+    // Seek by clicking progress
+    progress?.addEventListener('click', (e) => {
+      const rect = progress.getBoundingClientRect();
+      const pct = Math.min(Math.max(0, (e.clientX - rect.left) / rect.width), 1);
+      if (ytReady && ytPlayer && typeof ytPlayer.getDuration === 'function' && isFinite(ytPlayer.getDuration())) {
+        ytPlayer.seekTo(ytPlayer.getDuration() * pct, true);
+      } else if (localAudio && localAudio.duration) {
+        localAudio.currentTime = localAudio.duration * pct;
+      }
+      updateProgress();
+    });
+
+    // Local audio events
+    if (localAudio) {
+      localAudio.addEventListener('timeupdate', updateProgress);
+      localAudio.addEventListener('loadedmetadata', updateDuration);
+      localAudio.addEventListener('ended', ()=> {
+        playBtn.textContent='Play';
+        playBtn.setAttribute('aria-pressed','false');
+        setProgressValue(0);
+      });
+    }
+
+    // ---------- Surprise ----------
+    document.getElementById('surpriseBtn').addEventListener('click', ()=>{
+      MAIN_MESSAGE = ["Thinking about you makes me smile 😊","I can't wait to hold you"].join(' ').split('');
+      playType();
+      launchConfetti();
+      togglePlayback();
+    });
+
+    // normalize local audio src (non-destructive, safe attempt)
+    (function init(){
+      try {
+        if (localAudio) {
+          let s = localAudio.getAttribute('src') || '';
+          // normalize whitespace in path but keep it usable (do not forcibly decode)
+          s = s.trim().split('/').map(p=>p.trim()).join('/');
+          if (localAudio.getAttribute('src') !== s) localAudio.setAttribute('src', s);
+          localAudio.load();
+        }
+      } catch(e){ console.warn(e) }
+    })();
+
+    // wire up toggle button (works even if pressed before script runs)
+    toggleHeartsBtn?.addEventListener('click', toggleHearts);
+  </script>
+</body>
+</html>
